@@ -56,7 +56,22 @@ export function setupAnimations(root: HTMLElement): () => void {
   ScrollTrigger.batch(q("[data-reveal]"), {
     start: "top 90%",
     once: true,
-    onEnter: (els) => gsap.to(els, { y: 0, autoAlpha: 1, duration: 1.1, ease: "expo.out", stagger: 0.08, overwrite: true }),
+    onEnter: (els) => {
+      // After an instant jump (End key, find-in-page, restored scroll) many
+      // elements enter at once: show the ones already passed immediately and
+      // keep the stagger of the visible ones short, so nothing waits seconds.
+      const passed = els.filter((el) => el.getBoundingClientRect().bottom < 0);
+      const visible = els.filter((el) => !passed.includes(el));
+      gsap.set(passed, { y: 0, autoAlpha: 1, overwrite: true });
+      gsap.to(visible, {
+        y: 0,
+        autoAlpha: 1,
+        duration: 1.1,
+        ease: "expo.out",
+        stagger: Math.min(0.08, 0.5 / Math.max(1, visible.length)),
+        overwrite: true,
+      });
+    },
   });
 
   /* Parallax: data-speed="0.15" moves at 15% of scroll */
@@ -73,7 +88,9 @@ export function setupAnimations(root: HTMLElement): () => void {
   q("[data-marquee]").forEach((track) => {
     const dir = track.dataset.marquee === "reverse" ? 1 : -1;
     const loop = gsap.to(track, { xPercent: 50 * dir, ease: "none", duration: 28, repeat: -1 });
-    if (dir === 1) loop.progress(0.5);
+    // Start far into the endless loop so scrolling up (negative timeScale)
+    // can run it backwards instead of stopping at its very first frame.
+    loop.totalTime(loop.duration() * 1000);
     const boost = () => {
       const v = scrollVelocity();
       loop.timeScale(gsap.utils.clamp(-6, 6, 1 + Math.abs(v) * 0.12) * (v < -0.5 ? -1 : 1));
@@ -116,6 +133,9 @@ export function setupAnimations(root: HTMLElement): () => void {
         pin: true,
         scrub: 0.8,
         invalidateOnRefresh: true,
+        // Measured before every other trigger, so the ones below it include
+        // the extra scroll space the pin adds.
+        refreshPriority: 1,
       },
     });
   });

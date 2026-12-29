@@ -26,32 +26,49 @@ interface FormData {
 
 const EMPTY: FormData = { name: "", email: "", phone: "", addr: "", type: "", size: "", freq: "", det: "" };
 
-export function Quote({ t }: { t: Translations }) {
+/**
+ * The form's state, kept above the page so a language switch (which rebuilds
+ * the page) never erases what the visitor typed. Select values are option
+ * indexes, so a choice stays selected in either language.
+ */
+export function useQuoteForm() {
   const [fd, setFd] = useState<FormData>(EMPTY);
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+  return { fd, setFd, sent, setSent, sending, setSending, failed, setFailed };
+}
 
-  const ch = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
-    setFd((f) => ({ ...f, [e.target.name]: e.target.value }));
+export type QuoteForm = ReturnType<typeof useQuoteForm>;
+
+export function Quote({ t, form }: { t: Translations; form: QuoteForm }) {
+  const { fd, setFd, sent, setSent, sending, setSending, failed, setFailed } = form;
+
+  const ch = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFd((f) => ({ ...f, [name]: value }));
+  };
+
+  const label = (list: string[], idx: string) => (idx === "" ? "" : (list[Number(idx)] ?? ""));
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+    if (sending) return;
     setSending(true);
-    setError(null);
+    setFailed(false);
     try {
       await emailjs.send(
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
         {
-          from_name: fd.name,
-          from_email: fd.email,
-          phone: fd.phone,
-          address: fd.addr,
-          service_type: fd.type,
+          from_name: fd.name.trim(),
+          from_email: fd.email.trim(),
+          phone: fd.phone.trim(),
+          address: fd.addr.trim(),
+          service_type: label(t.form.types, fd.type),
           size: fd.size,
-          frequency: fd.freq,
-          message: fd.det,
+          frequency: label(t.form.freqs, fd.freq),
+          message: fd.det.trim(),
           to_email: MAIL,
         },
         EMAILJS_PUBLIC_KEY,
@@ -60,11 +77,12 @@ export function Quote({ t }: { t: Translations }) {
       setFd(EMPTY);
     } catch (err) {
       console.error("EmailJS send failed:", err);
-      setError(t.ui.err);
+      setFailed(true);
     } finally {
       setSending(false);
     }
   };
+  const error = failed ? t.ui.err : null;
 
   return (
     <section id="quote" className="section quote">
@@ -110,8 +128,8 @@ export function Quote({ t }: { t: Translations }) {
                 <label htmlFor="f-type">{t.form.type} *</label>
                 <select id="f-type" name="type" value={fd.type} onChange={ch} required>
                   <option value="">{t.ui.select}</option>
-                  {t.form.types.map((o) => (
-                    <option key={o} value={o}>
+                  {t.form.types.map((o, i) => (
+                    <option key={o} value={String(i)}>
                       {o}
                     </option>
                   ))}
@@ -131,8 +149,8 @@ export function Quote({ t }: { t: Translations }) {
                 <label htmlFor="f-freq">{t.form.freq}</label>
                 <select id="f-freq" name="freq" value={fd.freq} onChange={ch}>
                   <option value="">{t.ui.select}</option>
-                  {t.form.freqs.map((o) => (
-                    <option key={o} value={o}>
+                  {t.form.freqs.map((o, i) => (
+                    <option key={o} value={String(i)}>
                       {o}
                     </option>
                   ))}

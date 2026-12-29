@@ -6,22 +6,26 @@ import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 import { Hero } from "./sections/Hero";
 import { Marquee, Clients, Sectors, Method, Night, Services, Faq, Why, Contact } from "./sections/Sections";
-import { Quote } from "./sections/Quote";
-import { initSmoothScroll, scrollToId } from "./lib/scroll";
+import { Quote, useQuoteForm } from "./sections/Quote";
+import type { QuoteForm } from "./sections/Quote";
+import { initSmoothScroll, rememberAnchor, restoreAnchor, scrollToId } from "./lib/scroll";
 import { setupAnimations } from "./lib/animations";
-import { prefersReducedMotion, useGSAP } from "./lib/motion";
+import { prefersReducedMotion, ScrollTrigger, useGSAP } from "./lib/motion";
 import { getScene } from "./webgl/GLScene";
 
 const SECTION_IDS = ["home", "night", "services", "why", "quote", "contact"];
 
 /** The page itself; keyed by language so a switch rebuilds text and animations cleanly. */
-function Content({ t, go }: { t: Translations; go: (id: string) => void }) {
+function Content({ t, go, form }: { t: Translations; go: (id: string) => void; form: QuoteForm }) {
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
-      if (!root.current || prefersReducedMotion()) return;
-      return setupAnimations(root.current);
+      if (!root.current) return;
+      const cleanup = prefersReducedMotion() ? undefined : setupAnimations(root.current);
+      ScrollTrigger.refresh();
+      restoreAnchor();
+      return cleanup;
     },
     { scope: root },
   );
@@ -41,7 +45,7 @@ function Content({ t, go }: { t: Translations; go: (id: string) => void }) {
         <Services t={t} />
         <Faq t={t} />
         <Why t={t} />
-        <Quote t={t} />
+        <Quote t={t} form={form} />
         <Contact t={t} go={go} />
       </main>
       <Footer t={t} MAIL={MAIL} />
@@ -52,17 +56,32 @@ function Content({ t, go }: { t: Translations; go: (id: string) => void }) {
 export default function App() {
   const [lang, setLang] = useState<string>(() => (navigator.language?.toLowerCase().startsWith("en") ? "en" : "fr"));
   const [menu, setMenu] = useState(false);
+  const form = useQuoteForm();
   const { activeSection } = useSectionObserver(SECTION_IDS, lang);
   const t = T[lang];
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    setMenu(false);
   }, [lang]);
+
+  useEffect(() => {
+    if (!menu) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenu(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menu]);
 
   useEffect(() => {
     getScene();
     return initSmoothScroll();
   }, []);
+
+  const switchLang = (next: string) => {
+    if (next === lang) return;
+    rememberAnchor();
+    setLang(next);
+  };
 
   const go = (id: string) => {
     setMenu(false);
@@ -79,9 +98,9 @@ export default function App() {
 
   return (
     <>
-      <Navbar lang={lang} setLang={setLang} menu={menu} setMenu={setMenu} activeSection={activeSection} navLinks={navLinks} go={go} t={t} />
+      <Navbar lang={lang} setLang={switchLang} menu={menu} setMenu={setMenu} activeSection={activeSection} navLinks={navLinks} go={go} t={t} />
 
-      <Content key={lang} t={t} go={go} />
+      <Content key={lang} t={t} go={go} form={form} />
 
       <button className="mobile-cta btn btn--gold" onClick={() => go("quote")}>
         {t.hero.cta} <span aria-hidden="true">⚡</span>

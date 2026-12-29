@@ -32,6 +32,7 @@ class GLScene {
   private velocity = 0;
   private width = 0;
   private height = 0;
+  private dead = false;
 
   constructor(canvas: HTMLCanvasElement) {
     this.renderer = new Renderer({ canvas, dpr: Math.min(window.devicePixelRatio, 1.25), antialias: true });
@@ -65,8 +66,21 @@ class GLScene {
     this.resize();
     window.addEventListener("resize", this.resize);
     window.addEventListener("pointermove", this.onPointer, { passive: true });
+    canvas.addEventListener("webglcontextlost", this.onContextLost);
     gsap.ticker.add(this.update);
   }
+
+  /** The GPU dropped the context (driver reset, too many tabs): show the real images instead. */
+  private onContextLost = () => {
+    gsap.ticker.remove(this.update);
+    window.removeEventListener("resize", this.resize);
+    window.removeEventListener("pointermove", this.onPointer);
+    for (const item of this.items) item.cleanup();
+    this.items.clear();
+    this.dead = true;
+    this.renderer.gl.canvas.remove();
+    document.documentElement.classList.remove("webgl");
+  };
 
   private resize = () => {
     this.width = window.innerWidth;
@@ -105,6 +119,7 @@ class GLScene {
 
   /** Puts a liquid plane over `el`; resolves nothing, returns its remover. */
   add(el: HTMLElement, src: string, radius: number): () => void {
+    if (this.dead) return () => {};
     const program = new Program(this.gl, {
       vertex: planeVertex,
       fragment: planeFragment,
@@ -216,6 +231,8 @@ export function getScene(): GLScene | null {
   if (scene !== undefined) return scene;
   scene = null;
   if (typeof window === "undefined" || prefersReducedMotion()) return scene;
+  const probe = document.createElement("canvas");
+  if (!(probe.getContext("webgl2") || probe.getContext("webgl"))) return scene;
   const canvas = document.createElement("canvas");
   canvas.className = "gl-canvas";
   canvas.setAttribute("aria-hidden", "true");
