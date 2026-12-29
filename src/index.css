@@ -603,45 +603,111 @@ html.webgl .gl-img.gl-ready img {
   color: var(--muted);
 }
 
-/* ============================================================== clients */
+/* ============================================================== clients
+ * Navy band right under the hero. Every logo is the business's official
+ * white version, shown at a height tuned to its shape, in equal cells
+ * separated by thin dividers so five different brands read as one row. */
 .clients {
-  padding: 28px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.85);
+  position: relative;
+  padding: 30px 0 34px;
+  background: var(--navy);
+  overflow: hidden;
 }
 
-.clients__row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 20px 48px;
+.clients::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 140% at 50% 0%, rgba(201, 168, 76, 0.16), transparent 70%);
+  pointer-events: none;
 }
 
 .clients__title {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--muted);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* Thin gold rules either side of the title */
+.clients__title::before,
+.clients__title::after {
+  content: "";
+  width: 48px;
+  height: 1px;
+  background: rgba(201, 168, 76, 0.5);
 }
 
 .clients__logos {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  list-style: none;
+}
+
+.clients__logo {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 24px 48px;
+  height: 72px;
+  padding: 0 18px;
 }
 
-.clients__logos img {
-  height: 44px;
+.clients__logo + .clients__logo {
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.clients__logo img {
+  max-width: 100%;
   width: auto;
   object-fit: contain;
-  mix-blend-mode: multiply;
+  opacity: 0.82;
+  transition: opacity 0.3s, transform 0.4s var(--ease);
 }
 
-.clients__logos img.clients__wordmark {
-  height: 28px;
+.clients__logo:hover img {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+@media (max-width: 640px) {
+  .clients__title {
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .clients__title::before,
+  .clients__title::after {
+    display: none;
+  }
+
+  .clients__logos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 10px;
+  }
+
+  .clients__logo {
+    flex: 0 0 33.333%;
+    height: 64px;
+    padding: 0 10px;
+  }
+
+  .clients__logo + .clients__logo {
+    border-left: 0;
+  }
+
+  .clients__logo img {
+    max-height: 40px;
+  }
 }
 
 /* ============================================================== cards */

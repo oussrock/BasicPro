@@ -190,7 +190,7 @@ export const T: Record<string, Translations> = {
       cta:"Estimation gratuite", cta2:"Nos services",
       t1:"Nettoyage de Bureaux", t2:"Sherbrooke & Magog", t3:"Satisfaction garantie",
     },
-    clientsTitle: "Ils nous font confiance",
+    clientsTitle: "Des entreprises d'ici nous font confiance",
     night: {
       ey:"Notre promesse", title:"Vous partez. On s'occupe du reste.", hi:"Revenez à un espace parfait.",
       desc:"Nous intervenons quand votre établissement est fermé — tôt le matin, tard le soir, la nuit — pour que tout soit impeccable à votre arrivée.",
@@ -293,7 +293,7 @@ export const T: Record<string, Translations> = {
       cta:"Get a Free Quote", cta2:"Our Services",
       t1:"Restaurants & Offices", t2:"Sherbrooke & Magog", t3:"Satisfaction Guaranteed",
     },
-    clientsTitle: "Trusted by Local Leaders",
+    clientsTitle: "Trusted by Local Businesses",
     night:{
       ey:"Our Promise", title:"You leave. We handle the rest.", hi:"Come back to perfection.",
       desc:"We step in while your business is closed — early mornings, late evenings, overnight — so everything is spotless when you arrive.",

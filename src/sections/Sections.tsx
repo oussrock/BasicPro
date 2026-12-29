@@ -50,22 +50,27 @@ function Head({ ey, title, sub, center = false }: { ey: string; title: string; s
 }
 
 export function Clients({ t }: { t: Translations }) {
+  // Official logos (from each business's website), all in white so they
+  // sit evenly on the navy band. h = display height in px, tuned per logo
+  // shape so wide wordmarks and square badges look the same size.
   const logos = [
-    ["logo-lacage.jpg", "La Cage Brasserie Sportive"],
-    ["logo-caffuccino.jpg", "Caffuccino Sherbrooke"],
-    ["logo-eggsquis.jpg", "Eggsquis Sherbrooke"],
-    ["logo-pizzicato.png", "Pizzicato Sherbrooke", "clients__wordmark"],
-    ["logo-daniel-lapointe.png", "Brasserie Daniel Lapointe Sherbrooke"],
+    { src: "logo-lacage-white.svg", name: "La Cage Brasserie Sportive", h: 34 },
+    { src: "logo-caffuccino-white.png", name: "Caffuccino", h: 50 },
+    { src: "logo-eggsquis-white.svg", name: "Eggsquis", h: 30 },
+    { src: "logo-pizzicato-white.png", name: "Pizzicato", h: 32 },
+    { src: "logo-daniel-lapointe-white.png", name: "Brasserie Daniel Lapointe", h: 46 },
   ];
   return (
     <section className="clients" aria-label={t.clientsTitle}>
-      <div className="container clients__row">
+      <div className="container">
         <p className="clients__title">{t.clientsTitle}</p>
-        <div className="clients__logos">
-          {logos.map(([src, name, cls]) => (
-            <img key={src} src={src} alt={name} title={name} className={cls} loading="lazy" />
+        <ul className="clients__logos">
+          {logos.map((l) => (
+            <li key={l.src} className="clients__logo">
+              <img src={l.src} alt={l.name} title={l.name} style={{ height: l.h }} loading="lazy" decoding="async" />
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
