@@ -1,3 +1,4 @@
+import { ArrowRight, BadgeCheck, Clock, Moon, Phone, ShieldCheck, UserCheck } from "lucide-react";
 import type { Translations } from "../constants/translations";
 import { IMG } from "../constants/images";
 import { GLImage } from "../components/GLImage";
@@ -7,42 +8,49 @@ interface Props {
   go: (id: string) => void;
 }
 
+const FACT_ICONS = [ShieldCheck, UserCheck, Clock, BadgeCheck];
+
 export function Hero({ t, go }: Props) {
   return (
     <section id="home" className="hero">
       <div className="container hero__grid">
         <div className="hero__copy">
-          <p className="eyebrow" data-hero-fade>
-            <span className="eyebrow__dot" /> {t.hero.badge}
+          <p className="pill" data-hero-fade>
+            <span className="pill__dot" aria-hidden="true" />
+            {t.ui.pill}
           </p>
           <h1 className="hero__title" data-hero-title>
-            {t.hero.title} <em>{t.hero.hi}</em>
+            {t.ui.h1}
           </h1>
           <p className="hero__sub" data-hero-fade>
-            {t.hero.sub}
+            {t.ui.heroSub}
           </p>
           <div className="hero__actions" data-hero-fade>
-            <button className="btn btn--gold" data-magnetic onClick={() => go("quote")}>
-              {t.hero.cta} <span aria-hidden="true">→</span>
+            <button className="btn btn--primary btn--lg" onClick={() => go("quote")}>
+              {t.hero.cta} <ArrowRight size={18} aria-hidden="true" />
             </button>
-            <button className="btn btn--ghost" data-magnetic onClick={() => go("services")}>
-              {t.hero.cta2}
-            </button>
+            <a className="btn btn--ghost btn--lg" href="tel:+18195800313">
+              <Phone size={18} aria-hidden="true" /> {t.ui.call} 819-580-0313
+            </a>
           </div>
-          <ul className="chips" data-hero-fade>
-            {[t.hero.t1, t.hero.t2, t.hero.t3].map((c) => (
-              <li key={c} className="chip">
-                {c}
-              </li>
-            ))}
+          <ul className="facts" data-hero-fade>
+            {t.ui.facts.map((f, i) => {
+              const Icon = FACT_ICONS[i] ?? BadgeCheck;
+              return (
+                <li key={f} className="facts__item">
+                  <Icon size={18} aria-hidden="true" />
+                  {f}
+                </li>
+              );
+            })}
           </ul>
         </div>
 
         <div className="hero__media" data-hero-media>
-          <GLImage src={IMG.hero} alt={t.hero.hi} className="hero__img" radius={28} eager />
+          <GLImage src={IMG.hero} alt={t.ui.h1} className="hero__img" radius={24} eager />
           <div className="float-card" data-hero-card>
             <span className="float-card__icon" aria-hidden="true">
-              🌙
+              <Moon size={20} />
             </span>
             <span>
               <strong>{t.ui.heroCard}</strong>
@@ -50,11 +58,6 @@ export function Hero({ t, go }: Props) {
             </span>
           </div>
         </div>
-      </div>
-
-      <div className="scroll-hint" aria-hidden="true">
-        <span>{t.ui.scroll}</span>
-        <i />
       </div>
     </section>
   );

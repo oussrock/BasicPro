@@ -38,7 +38,7 @@ class GLScene {
     this.renderer = new Renderer({ canvas, dpr: Math.min(window.devicePixelRatio, 1.25), antialias: true });
     this.gl = this.renderer.gl;
     if (!this.gl) throw new Error("WebGL unavailable");
-    this.gl.clearColor(0.016, 0.039, 0.102, 1);
+    this.gl.clearColor(0.985, 0.99, 1, 1);
 
     this.camera = new Camera(this.gl, { near: 0.1, far: 100 });
     this.camera.position.z = 10;

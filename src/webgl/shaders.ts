@@ -56,16 +56,16 @@ void main() {
   r += 0.22 * exp(-md * 3.5);
   float f = fbm(p + 3.4 * r);
 
-  vec3 navy = vec3(0.016, 0.039, 0.102);
-  vec3 deep = vec3(0.051, 0.106, 0.294);
-  vec3 aqua = vec3(0.10, 0.30, 0.48);
-  vec3 gold = vec3(0.788, 0.659, 0.298);
+  // Light "clean water" palette: white, pale sky blue, a hint of aqua and gold
+  vec3 white = vec3(0.985, 0.99, 1.0);
+  vec3 sky = vec3(0.89, 0.935, 0.985);
+  vec3 aqua = vec3(0.80, 0.90, 0.96);
+  vec3 gold = vec3(0.97, 0.91, 0.76);
 
-  vec3 col = mix(navy, deep, clamp(f * f * 2.4, 0.0, 1.0));
-  col = mix(col, aqua, clamp(length(q) * 0.32, 0.0, 1.0) * 0.32);
-  col += gold * pow(clamp(r.x * f * 1.15, 0.0, 1.0), 3.0) * 0.6;
-  col *= 1.0 - 0.38 * length(uv - 0.5);
-  col += (hash(uv * uRes + fract(uTime)) - 0.5) * 0.022;
+  vec3 col = mix(white, sky, clamp(f * f * 2.0, 0.0, 1.0));
+  col = mix(col, aqua, clamp(length(q) * 0.3, 0.0, 1.0) * 0.35);
+  col = mix(col, gold, pow(clamp(r.x * f * 1.1, 0.0, 1.0), 3.0) * 0.35);
+  col += (hash(uv * uRes + fract(uTime)) - 0.5) * 0.008;
 
   gl_FragColor = vec4(col, 1.0);
 }`;
@@ -88,8 +88,8 @@ void main() {
   vUv = uv;
   vec4 world = modelMatrix * vec4(position, 1.0);
   float sx = world.x / uViewport.x;
-  world.y -= cos(sx * 3.14159) * uVelocity * 0.9;
-  world.x += sin(world.y * 0.012 + uTime * 2.0) * uVelocity * 0.12;
+  world.y -= cos(sx * 3.14159) * uVelocity * 0.45;
+  world.x += sin(world.y * 0.012 + uTime * 2.0) * uVelocity * 0.05;
   gl_Position = projectionMatrix * viewMatrix * world;
 }`;
 
@@ -125,7 +125,7 @@ void main() {
 
   vec2 toMouse = (uv - uMouse) * vec2(aspect, 1.0);
   float d = length(toMouse);
-  float ripple = sin(d * 30.0 - uTime * 5.0) * exp(-d * 4.5) * 0.014 * uHover;
+  float ripple = sin(d * 30.0 - uTime * 5.0) * exp(-d * 4.5) * 0.008 * uHover;
   uv += normalize(toMouse + 1e-5) * ripple / vec2(aspect, 1.0);
 
   float v = clamp(abs(uVelocity) * 0.03, 0.0, 1.0);
@@ -135,7 +135,7 @@ void main() {
   float hidden = 1.0 - uReveal;
   c = (c - 0.5) * (1.0 - 0.06 * uHover - 0.18 * hidden) + 0.5;
 
-  float shift = clamp(uVelocity * 0.0007, -0.025, 0.025);
+  float shift = clamp(uVelocity * 0.0003, -0.01, 0.01);
   vec3 col = vec3(
     texture2D(tMap, c + vec2(0.0, shift)).r,
     texture2D(tMap, c).g,

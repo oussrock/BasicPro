@@ -1,4 +1,6 @@
+import { Mail, Phone } from "lucide-react";
 import type { Translations } from "../constants/translations";
+import { Logo } from "./Logo";
 
 interface FooterProps {
   t: Translations;
@@ -13,15 +15,24 @@ export function Footer({ t, MAIL }: FooterProps) {
   ];
 
   return (
-    <footer className="footer">
+    <footer id="contact" className="footer">
       <div className="container">
-        <div className="footer__big" data-reveal>
-          <span className="footer__word">BASIC.PRO-NET</span>
-        </div>
-
-        <div className="footer__grid">
+        <div className="footer__top">
+          <div className="footer__brand">
+            <div className="footer__logo">
+              <Logo size={40} />
+              <span>Basic.Pro-Net</span>
+            </div>
+            <p>{t.footer.tag}</p>
+            <a href="tel:+18195800313">
+              <Phone size={16} aria-hidden="true" /> 819-580-0313
+            </a>
+            <a href={`mailto:${MAIL}`}>
+              <Mail size={16} aria-hidden="true" /> {MAIL}
+            </a>
+          </div>
           {cols.map(([title, zones]) => (
-            <div key={title} data-reveal>
+            <div key={title}>
               <h4 className="footer__title">{title}</h4>
               <ul className="footer__list">
                 {zones.map((z) => (
@@ -30,29 +41,15 @@ export function Footer({ t, MAIL }: FooterProps) {
               </ul>
             </div>
           ))}
-          <div data-reveal>
-            <h4 className="footer__title">Contact</h4>
-            <ul className="footer__list">
-              <li>
-                <a href="tel:+18195800313">819-580-0313</a>
-              </li>
-              <li>
-                <a href={`mailto:${MAIL}`}>{MAIL}</a>
-              </li>
-            </ul>
-          </div>
         </div>
 
-        <div className="footer__seo">
-          <p>
-            <strong>{t.ui.seoTitle}</strong> {t.ui.seo}
-          </p>
-        </div>
+        <p className="footer__seo">
+          <strong>{t.ui.seoTitle}</strong> {t.ui.seo}
+        </p>
 
         <div className="footer__bottom">
-          <p>{t.footer.tag}</p>
           <p>
-            basicpro.net · © {new Date().getFullYear()} Basic.Pro-Net. {t.footer.rights}
+            © {new Date().getFullYear()} Basic.Pro-Net · basicpro.net. {t.footer.rights}
           </p>
         </div>
       </div>

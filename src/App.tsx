@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { T, MAIL } from "./constants/translations";
 import type { Translations } from "./constants/translations";
 import { useSectionObserver } from "./hooks/useSectionObserver";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 import { Hero } from "./sections/Hero";
-import { Marquee, Clients, Sectors, Method, Night, Services, Faq, Why, Contact } from "./sections/Sections";
+import { Clients, Sectors, Method, Night, Services, Faq, Why } from "./sections/Sections";
 import { Quote, useQuoteForm } from "./sections/Quote";
 import type { QuoteForm } from "./sections/Quote";
 import { initSmoothScroll, rememberAnchor, restoreAnchor, scrollToId } from "./lib/scroll";
@@ -13,7 +14,7 @@ import { setupAnimations } from "./lib/animations";
 import { prefersReducedMotion, ScrollTrigger, useGSAP } from "./lib/motion";
 import { getScene } from "./webgl/GLScene";
 
-const SECTION_IDS = ["home", "night", "services", "why", "quote", "contact"];
+const SECTION_IDS = ["home", "services", "night", "sectors", "faq", "quote"];
 
 /** The page itself; keyed by language so a switch rebuilds text and animations cleanly. */
 function Content({ t, go, form }: { t: Translations; go: (id: string) => void; form: QuoteForm }) {
@@ -37,16 +38,14 @@ function Content({ t, go, form }: { t: Translations; go: (id: string) => void; f
       </div>
       <main>
         <Hero t={t} go={go} />
-        <Marquee t={t} />
         <Clients t={t} />
-        <Sectors t={t} />
+        <Services t={t} go={go} />
+        <Night t={t} />
         <Method t={t} />
-        <Night t={t} go={go} />
-        <Services t={t} />
-        <Faq t={t} />
         <Why t={t} />
+        <Sectors t={t} />
+        <Faq t={t} />
         <Quote t={t} form={form} />
-        <Contact t={t} go={go} />
       </main>
       <Footer t={t} MAIL={MAIL} />
     </div>
@@ -89,11 +88,11 @@ export default function App() {
   };
 
   const navLinks = [
-    { id: "home", l: t.nav.home },
-    { id: "night", l: t.nav.night },
     { id: "services", l: t.nav.services },
-    { id: "quote", l: t.nav.quote },
-    { id: "contact", l: t.nav.contact },
+    { id: "night", l: t.nav.night },
+    { id: "sectors", l: lang === "fr" ? "Secteurs" : "Industries" },
+    { id: "faq", l: "FAQ" },
+    { id: "quote", l: t.nav.contact },
   ];
 
   return (
@@ -102,8 +101,8 @@ export default function App() {
 
       <Content key={lang} t={t} go={go} form={form} />
 
-      <button className="mobile-cta btn btn--gold" onClick={() => go("quote")}>
-        {t.hero.cta} <span aria-hidden="true">⚡</span>
+      <button className="mobile-cta btn btn--primary" onClick={() => go("quote")}>
+        {t.hero.cta} <ArrowRight size={18} aria-hidden="true" />
       </button>
 
       <a className="whatsapp" href="https://wa.me/18195800313" target="_blank" rel="noopener noreferrer" title={t.ui.whatsapp} aria-label={t.ui.whatsapp}>
