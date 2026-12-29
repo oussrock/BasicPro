@@ -1,4 +1,4 @@
-import { ArrowRight, BadgeCheck, Clock, Moon, Phone, ShieldCheck, UserCheck } from "lucide-react";
+import { ArrowRight, BadgeCheck, Clock, Moon, Phone, ShieldCheck, Sparkles, UserCheck } from "lucide-react";
 import type { Translations } from "../constants/translations";
 import { IMG } from "../constants/images";
 import { GLImage } from "../components/GLImage";
@@ -11,16 +11,43 @@ interface Props {
 const FACT_ICONS = [ShieldCheck, UserCheck, Clock, BadgeCheck];
 
 export function Hero({ t, go }: Props) {
+  // The sparkle hangs off the last word, so split it from the rest of the line
+  const cut = t.ui.h1b.lastIndexOf(" ");
+  const lastWord = { rest: t.ui.h1b.slice(0, cut + 1), last: t.ui.h1b.slice(cut + 1) };
   return (
     <section id="home" className="hero">
       <div className="container hero__grid">
         <div className="hero__copy">
           <p className="pill" data-hero-fade>
             <span className="pill__dot" aria-hidden="true" />
-            {t.ui.pill}
+            <span className="pill__long">{t.ui.pill}</span>
+            <span className="pill__short">{t.ui.pillShort}</span>
           </p>
-          <h1 className="hero__title" data-hero-title>
-            {t.ui.h1}
+          <h1 className="hero__title">
+            <span className="sr-only">{t.ui.h1}</span>
+            <span aria-hidden="true">
+              <span className="hero__mask">
+                <span className="hero__line" data-hero-line>
+                  {t.ui.h1a}{" "}
+                  <span className="rotator" data-rotator>
+                    {t.ui.h1Words.map((w) => (
+                      <span key={w} className="rotator__word">
+                        {w}
+                      </span>
+                    ))}
+                  </span>
+                </span>
+              </span>
+              <span className="hero__mask">
+                <span className="hero__line" data-hero-line>
+                  {lastWord.rest}
+                  <span className="hero__last">
+                    {lastWord.last}
+                    <Sparkles className="hero__spark" aria-hidden="true" />
+                  </span>
+                </span>
+              </span>
+            </span>
           </h1>
           <p className="hero__sub" data-hero-fade>
             {t.ui.heroSub}

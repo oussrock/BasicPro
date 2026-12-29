@@ -15,16 +15,31 @@ export function setupAnimations(root: HTMLElement): () => void {
     scrollTrigger: { trigger: root, start: "top top", end: "bottom bottom", scrub: 0.3 },
   });
 
-  /* Hero: the headline rises word by word, then the rest follows */
-  const heroTitle = root.querySelector("[data-hero-title]");
-  if (heroTitle) {
-    SplitText.create(heroTitle, {
-      type: "words",
-      mask: "words",
-      wordsClass: "split-word",
-      autoSplit: true,
-      onSplit: (self) => gsap.from(self.words, { yPercent: 105, duration: 1.1, ease: "expo.out", stagger: 0.045, delay: 0.1 }),
+  /* Hero: the two headline lines rise in, then the rest follows */
+  gsap.from(q("[data-hero-line]"), { yPercent: 110, duration: 1.2, ease: "expo.out", stagger: 0.12, delay: 0.1 });
+
+  /* Rotating business type: restaurant → bureau → commerce → …
+     Built as one repeating timeline so the gsap context can revert it. */
+  const rotator = root.querySelector<HTMLElement>("[data-rotator]");
+  const words = rotator ? gsap.utils.toArray<HTMLElement>(".rotator__word", rotator) : [];
+  if (words.length > 1) {
+    gsap.set(words.slice(1), { yPercent: 110, autoAlpha: 0 });
+    const hold = 2.2;
+    const swap = 0.7;
+    const tl = gsap.timeline({ repeat: -1, delay: 1.4 });
+    words.forEach((word, i) => {
+      const next = words[(i + 1) % words.length];
+      const at = i * (hold + swap) + hold;
+      tl.to(word, { yPercent: -110, autoAlpha: 0, duration: swap, ease: "power3.inOut" }, at);
+      tl.fromTo(
+        next,
+        { yPercent: 110, autoAlpha: 0 },
+        { yPercent: 0, autoAlpha: 1, duration: swap, ease: "power3.inOut", immediateRender: false },
+        at,
+      );
     });
+    // Pause when the hero is off screen; no need to animate what nobody sees
+    ScrollTrigger.create({ trigger: rotator, start: "top bottom", end: "bottom top", onToggle: (s) => (s.isActive ? tl.play() : tl.pause()) });
   }
   gsap
     .timeline({ defaults: { ease: "expo.out" }, delay: 0.35 })

@@ -112,7 +112,14 @@ export interface FAQItem {
 
 export interface UiTranslations {
   pill: string;
+  /** Shorter pill text for phones */
+  pillShort: string;
+  /** Full headline as one sentence: read by screen readers and search engines */
   h1: string;
+  /** Visual headline: h1a + rotating word, then h1b on the next line */
+  h1a: string;
+  h1Words: string[];
+  h1b: string;
   heroSub: string;
   facts: string[];
   call: string;
@@ -159,9 +166,12 @@ export interface Translations {
 export const T: Record<string, Translations> = {
   fr: {
     ui: {
-      pill: "Entreprise d'entretien ménager · Estrie",
-      h1: "Entretien ménager commercial à Sherbrooke et Magog",
-      heroSub: "Nous nettoyons vos bureaux, restaurants, commerces et institutions tôt le matin, le soir ou la nuit. Votre espace est impeccable à l'ouverture, sans jamais déranger vos opérations.",
+      pill: "Entretien ménager commercial · Sherbrooke & Magog", pillShort: "Ménage commercial · Sherbrooke & Magog",
+      h1: "Votre bureau, restaurant ou commerce brille avant l'ouverture : entretien ménager commercial à Sherbrooke et Magog",
+      h1a: "Votre",
+      h1Words: ["restaurant", "bureau", "commerce", "clinique", "garderie"],
+      h1b: "brille avant l'ouverture.",
+      heroSub: "On fait le ménage pendant que c'est fermé : tôt le matin, le soir ou la nuit. Vous arrivez, tout est propre. Vos clients le remarquent, votre équipe aussi.",
       facts: ["Assurance responsabilité 2 M$", "Employés vérifiés", "Service dès 4 h du matin", "Soumission gratuite en 24 h"],
       call: "Appeler",
       servicesEy: "Ce que nous faisons", nightEy: "Notre différence", sectorsEy: "Secteurs desservis",
@@ -259,9 +269,12 @@ export const T: Record<string, Translations> = {
   },
   en: {
     ui: {
-      pill: "Commercial cleaning company · Eastern Townships",
-      h1: "Commercial cleaning in Sherbrooke and Magog",
-      heroSub: "We clean your offices, restaurants, stores and institutions early in the morning, in the evening or overnight. Your space is spotless when you open, without ever disrupting your operations.",
+      pill: "Commercial cleaning · Sherbrooke & Magog", pillShort: "Commercial cleaning · Sherbrooke & Magog",
+      h1: "Your office, restaurant or store shines before you open: commercial cleaning in Sherbrooke and Magog",
+      h1a: "Your",
+      h1Words: ["restaurant", "office", "store", "clinic", "daycare"],
+      h1b: "shines before you open.",
+      heroSub: "We clean while you're closed: early morning, evening or overnight. You walk in, it's spotless. Your customers notice, and so does your team.",
       facts: ["$2M liability insurance", "Background-checked staff", "Service from 4 AM", "Free quote within 24 h"],
       call: "Call",
       servicesEy: "What we do", nightEy: "What makes us different", sectorsEy: "Industries we serve",
