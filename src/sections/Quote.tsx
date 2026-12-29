@@ -3,8 +3,7 @@ import type { ChangeEvent, FormEvent } from "react";
 import emailjs from "@emailjs/browser";
 import type { Translations } from "../constants/translations";
 import { MAIL } from "../constants/translations";
-import { IMG } from "../constants/images";
-import { GLImage } from "../components/GLImage";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 
 // EmailJS public identifiers (safe to ship in the browser by design).
 // Set the recipient inside the EmailJS template and restrict the account to
@@ -89,18 +88,42 @@ export function Quote({ t, form }: { t: Translations; form: QuoteForm }) {
       <div className="container quote__grid">
         <div className="quote__aside">
           <p className="eyebrow" data-reveal>
-            {t.form.title}
+            {t.ui.quoteEy}
           </p>
           <h2 className="h2" data-split>
             {t.form.sub}
           </h2>
-          <div className="quote__media">
-            <GLImage src={IMG.quote} alt={t.form.title} className="quote__img" radius={28} />
-          </div>
-          <p className="quote__direct" data-reveal>
-            <a href="tel:+18195800313">819-580-0313</a>
-            <a href={`mailto:${MAIL}`}>{MAIL}</a>
-          </p>
+          <ul className="contact-list" data-reveal>
+            <li>
+              <Phone size={20} aria-hidden="true" />
+              <span>
+                <small>{t.contact.phone}</small>
+                <a href="tel:+18195800313">819-580-0313</a>
+              </span>
+            </li>
+            <li>
+              <Mail size={20} aria-hidden="true" />
+              <span>
+                <small>{t.contact.email}</small>
+                <a href={`mailto:${MAIL}`}>{MAIL}</a>
+              </span>
+            </li>
+            <li>
+              <MapPin size={20} aria-hidden="true" />
+              <span>
+                <small>{t.contact.zones}</small>
+                {t.contact.zonesV}
+              </span>
+            </li>
+            <li>
+              <Clock size={20} aria-hidden="true" />
+              <span>
+                <small>{t.contact.hours}</small>
+                {t.contact.hoursV}
+                <em>{t.contact.hoursN}</em>
+              </span>
+            </li>
+          </ul>
         </div>
 
         {sent ? (
@@ -166,7 +189,7 @@ export function Quote({ t, form }: { t: Translations; form: QuoteForm }) {
                 {error}
               </p>
             )}
-            <button type="submit" className="btn btn--gold btn--block" disabled={sending}>
+            <button type="submit" className="btn btn--primary btn--lg btn--block" disabled={sending}>
               {sending ? t.form.sending : t.form.send}
             </button>
           </form>

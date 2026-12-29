@@ -1,4 +1,6 @@
+import { Menu, Phone, X } from "lucide-react";
 import type { Translations } from "../constants/translations";
+import { Logo } from "./Logo";
 
 interface NavLink {
   id: string;
@@ -19,12 +21,12 @@ interface NavbarProps {
 export function Navbar({ lang, setLang, menu, setMenu, activeSection, navLinks, go, t }: NavbarProps) {
   return (
     <header className={`nav ${menu ? "nav--open" : ""}`}>
-      <div className="nav__bar">
-        <button className="brand" onClick={() => go("home")} aria-label="Basic.Pro-Net">
-          <span className="brand__mark">B</span>
+      <div className="nav__bar container">
+        <button className="brand" onClick={() => go("home")} aria-label="Basic.Pro-Net, accueil">
+          <Logo />
           <span className="brand__text">
-            <span className="brand__name">BASIC.PRO-NET</span>
-            <span className="brand__tag">Entretien Ménager</span>
+            <span className="brand__name">Basic.Pro-Net</span>
+            <span className="brand__tag">{lang === "fr" ? "Entretien ménager" : "Commercial cleaning"}</span>
           </span>
         </button>
 
@@ -42,19 +44,22 @@ export function Navbar({ lang, setLang, menu, setMenu, activeSection, navLinks, 
         </nav>
 
         <div className="nav__right">
+          <a className="nav__phone" href="tel:+18195800313">
+            <Phone size={16} aria-hidden="true" />
+            <span>819-580-0313</span>
+          </a>
           <div className="lang" role="group" aria-label="Langue / Language">
             {["fr", "en"].map((lc) => (
               <button key={lc} className={`lang__btn ${lang === lc ? "is-active" : ""}`} aria-pressed={lang === lc} onClick={() => setLang(lc)}>
-                {lc}
+                {lc.toUpperCase()}
               </button>
             ))}
           </div>
-          <button className="btn btn--gold btn--sm nav__cta" onClick={() => go("quote")}>
+          <button className="btn btn--primary btn--sm nav__cta" onClick={() => go("quote")}>
             {t.nav.quote}
           </button>
           <button className="burger" onClick={() => setMenu((m) => !m)} aria-label={t.ui.menu} aria-expanded={menu}>
-            <span />
-            <span />
+            {menu ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
@@ -65,7 +70,10 @@ export function Navbar({ lang, setLang, menu, setMenu, activeSection, navLinks, 
             {l.l}
           </button>
         ))}
-        <button className="btn btn--gold drawer__cta" onClick={() => go("quote")}>
+        <a className="btn btn--ghost drawer__cta" href="tel:+18195800313">
+          <Phone size={18} aria-hidden="true" /> 819-580-0313
+        </a>
+        <button className="btn btn--primary drawer__cta" onClick={() => go("quote")}>
           {t.nav.quote}
         </button>
       </div>

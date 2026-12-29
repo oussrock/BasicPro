@@ -111,16 +111,30 @@ export interface FAQItem {
 }
 
 export interface UiTranslations {
+  pill: string;
+  /** Shorter pill text for phones */
+  pillShort: string;
+  /** Full headline as one sentence: read by screen readers and search engines */
+  h1: string;
+  /** Visual headline: h1a + rotating word, then h1b on the next line */
+  h1a: string;
+  h1Words: string[];
+  h1b: string;
+  heroSub: string;
+  facts: string[];
+  call: string;
+  servicesEy: string;
+  nightEy: string;
   sectorsEy: string;
   methodEy: string;
   whyEy: string;
   faqEy: string;
+  faqSub: string;
+  quoteEy: string;
   select: string;
-  scroll: string;
   err: string;
   heroCard: string;
   heroCardSub: string;
-  marquee: string[];
   seoTitle: string;
   seo: string;
   whatsapp: string;
@@ -144,7 +158,6 @@ export interface Translations {
     title: string;
     items: string[];
   };
-  sectorsTitle: string;
   sectors: string[];
   methodTitle: string;
   methodSteps: ProcessStep[];
@@ -153,11 +166,19 @@ export interface Translations {
 export const T: Record<string, Translations> = {
   fr: {
     ui: {
-      sectorsEy: "Expertise", methodEy: "Qualité", whyEy: "Notre force", faqEy: "Questions",
-      select: "— Sélectionner —", scroll: "Défiler",
+      pill: "Entretien ménager commercial · Sherbrooke & Magog", pillShort: "Ménage commercial · Sherbrooke & Magog",
+      h1: "Votre bureau, restaurant ou commerce brille avant l'ouverture : entretien ménager commercial à Sherbrooke et Magog",
+      h1a: "Votre",
+      h1Words: ["restaurant", "bureau", "commerce", "clinique", "garderie"],
+      h1b: "brille avant l'ouverture.",
+      heroSub: "On fait le ménage pendant que c'est fermé : tôt le matin, le soir ou la nuit. Vous arrivez, tout est propre. Vos clients le remarquent, votre équipe aussi.",
+      facts: ["Assurance responsabilité 2 M$", "Employés vérifiés", "Service dès 4 h du matin", "Soumission gratuite en 24 h"],
+      call: "Appeler",
+      servicesEy: "Ce que nous faisons", nightEy: "Notre différence", sectorsEy: "Secteurs desservis",
+      methodEy: "Comment ça marche", whyEy: "En chiffres", faqEy: "FAQ", faqSub: "Une autre question? Appelez-nous au 819-580-0313, on répond rapidement.", quoteEy: "Soumission gratuite",
+      select: "— Sélectionner —",
       err: "Erreur lors de l'envoi. Veuillez réessayer ou nous appeler au 819-580-0313.",
-      heroCard: "Dès 4h du matin", heroCardSub: "Tout brille avant votre arrivée",
-      marquee: ["Bureaux", "Restaurants", "Grand ménage", "Vitres", "Tapis", "Institutions", "Résidentiel"],
+      heroCard: "Dès 4 h du matin", heroCardSub: "Tout est propre avant votre arrivée",
       seoTitle: "Basic.Pro-Net : votre expert en entretien ménager en Estrie.",
       seo: "Nous desservons fièrement Sherbrooke, Magog, Rock Forest, Bromptonville, Fleurimont, Lennoxville, Deauville, Ascot Corner, Orford, North Hatley, Coaticook, Richmond, Windsor, East Angus, Stanstead et Compton. Spécialistes du nettoyage commercial près de l'Université de Sherbrooke et du CHUS. Service de ménage industriel et institutionnel, tôt le matin, en soirée et la nuit sur entente.",
       whatsapp: "Écrire sur WhatsApp", menu: "Menu",
@@ -169,7 +190,7 @@ export const T: Record<string, Translations> = {
       cta:"Estimation gratuite", cta2:"Nos services",
       t1:"Nettoyage de Bureaux", t2:"Sherbrooke & Magog", t3:"Satisfaction garantie",
     },
-    clientsTitle: "Ils nous font confiance",
+    clientsTitle: "Des entreprises d'ici nous font confiance",
     night: {
       ey:"Notre promesse", title:"Vous partez. On s'occupe du reste.", hi:"Revenez à un espace parfait.",
       desc:"Nous intervenons quand votre établissement est fermé — tôt le matin, tard le soir, la nuit — pour que tout soit impeccable à votre arrivée.",
@@ -194,7 +215,7 @@ export const T: Record<string, Translations> = {
       ],
     },
     why: {
-      title:"Pourquoi nous choisir?", sub:"Plus de satisfaction, moins de tracas",
+      title:"Pourquoi les entreprises de l'Estrie nous choisissent", sub:"Plus de satisfaction, moins de tracas",
       stats:[{n:"10+",l:"Années d'expérience"},{n:"200+",l:"Clients satisfaits"},{n:"100%",l:"Satisfaction garantie"},{n:"4h",l:"On commence à 4h AM"}],
       pts:["Équipe professionnelle et fiable","Produits de qualité supérieure","Horaires flexibles selon vos besoins","Estimation gratuite sans engagement","Assurés et certifiés","Service dans Sherbrooke & Magog"],
     },
@@ -215,7 +236,7 @@ export const T: Record<string, Translations> = {
       hours:"Heures d'opération", hoursV:"Lun–Ven: 4h–20h | Sam: 4h–17h",
       hoursN:"Interventions nocturnes disponibles sur entente",
     },
-    faqTitle: "Questions Fréquentes",
+    faqTitle: "Vos questions, nos réponses.",
     faq: [
       { q: "Quelles zones desservez-vous exactement?", a: "Notre équipe mobile dessert Sherbrooke (Rock Forest, Fleurimont, Lennoxville), Magog, North Hatley et Orford." },
       { q: "Quelles sont vos certifications et assurances?", a: "Nous possédons une assurance responsabilité civile de 2M$ et tous nos employés subissent une vérification d'antécédents rigoureuse." },
@@ -226,14 +247,13 @@ export const T: Record<string, Translations> = {
       title: "Votre Partenaire de Confiance",
       items: ["Assurance Responsabilité Complète", "Équipe Formée & Vérifiée", "Produits Certifiés", "Satisfaction 100% Garantie"]
     },
-    sectorsTitle: "Secteurs d'activité",
-    sectors: ["Bureaux & Espaces corporatifs", "Restaurants, Bars & Cafés", "Garderies & Centres de la petite enfance", "Cliniques Médicales & Dentaires", "Établissements d'enseignement", "Magasins & Centres commerciaux", "Salles de sport & Gyms", "Entrepôts & Espaces industriels"],
-    methodTitle: "Notre Méthode d'Excellence",
+    sectors: ["Bureaux & sièges sociaux", "Restaurants, bars & cafés", "Garderies & CPE", "Cliniques médicales & dentaires", "Écoles & institutions", "Commerces de détail", "Gyms & centres sportifs", "Entrepôts & industriel"],
+    methodTitle: "4 étapes. Zéro souci.",
     methodSteps: [
-      { title: "1. Inspection", desc: "Analyse personnalisée de vos besoins et des points critiques de votre établissement." },
-      { title: "2. Planification", desc: "Établissement d'un horaire sur mesure pour ne jamais déranger vos opérations." },
-      { title: "3. Exécution", desc: "Nettoyage rigoureux par nos experts utilisant des produits de qualité supérieure." },
-      { title: "4. Contrôle Qualité", desc: "Suivi rigoureux pour garantir un résultat impeccable à chaque visite." }
+      { title: "On évalue vos besoins", desc: "On visite vos locaux, on repère les zones critiques et on vous remet une estimation gratuite, sans engagement." },
+      { title: "On fixe votre horaire", desc: "Le soir, la nuit ou dès 4 h du matin : un horaire sur mesure qui ne dérange jamais vos opérations." },
+      { title: "On nettoie à fond", desc: "Une équipe formée et vérifiée, des produits de qualité professionnelle et une liste de tâches claire, à chaque visite." },
+      { title: "On vérifie tout", desc: "Un contrôle qualité régulier et un suivi avec vous pour garantir un résultat impeccable, visite après visite." }
     ],
     footer:{ 
       tag:"L'entretien ménager professionnel à votre service.", 
@@ -248,11 +268,19 @@ export const T: Record<string, Translations> = {
   },
   en: {
     ui: {
-      sectorsEy: "Expertise", methodEy: "Quality", whyEy: "Our strength", faqEy: "Questions",
-      select: "— Select —", scroll: "Scroll",
+      pill: "Commercial cleaning · Sherbrooke & Magog", pillShort: "Commercial cleaning · Sherbrooke & Magog",
+      h1: "Your office, restaurant or store shines before you open: commercial cleaning in Sherbrooke and Magog",
+      h1a: "Your",
+      h1Words: ["restaurant", "office", "store", "clinic", "daycare"],
+      h1b: "shines before you open.",
+      heroSub: "We clean while you're closed: early morning, evening or overnight. You walk in, it's spotless. Your customers notice, and so does your team.",
+      facts: ["$2M liability insurance", "Background-checked staff", "Service from 4 AM", "Free quote within 24 h"],
+      call: "Call",
+      servicesEy: "What we do", nightEy: "What makes us different", sectorsEy: "Industries we serve",
+      methodEy: "How it works", whyEy: "By the numbers", faqEy: "FAQ", faqSub: "Another question? Call us at 819-580-0313, we answer quickly.", quoteEy: "Free quote",
+      select: "— Select —",
       err: "Something went wrong sending your request. Please try again or call us at 819-580-0313.",
-      heroCard: "From 4 AM", heroCardSub: "Everything shines before you arrive",
-      marquee: ["Offices", "Restaurants", "Deep cleaning", "Windows", "Carpets", "Institutions", "Residential"],
+      heroCard: "From 4 AM", heroCardSub: "Everything is clean before you arrive",
       seoTitle: "Basic.Pro-Net: your cleaning experts in the Eastern Townships.",
       seo: "We proudly serve Sherbrooke, Magog, Rock Forest, Bromptonville, Fleurimont, Lennoxville, Deauville, Ascot Corner, Orford, North Hatley, Coaticook, Richmond, Windsor, East Angus, Stanstead and Compton. Commercial cleaning specialists near the Université de Sherbrooke and the CHUS. Industrial and institutional cleaning early mornings, evenings and overnight by arrangement.",
       whatsapp: "Message us on WhatsApp", menu: "Menu",
@@ -264,7 +292,7 @@ export const T: Record<string, Translations> = {
       cta:"Get a Free Quote", cta2:"Our Services",
       t1:"Restaurants & Offices", t2:"Sherbrooke & Magog", t3:"Satisfaction Guaranteed",
     },
-    clientsTitle: "Trusted by Local Leaders",
+    clientsTitle: "Trusted by Local Businesses",
     night:{
       ey:"Our Promise", title:"You leave. We handle the rest.", hi:"Come back to perfection.",
       desc:"We step in while your business is closed — early mornings, late evenings, overnight — so everything is spotless when you arrive.",
@@ -289,7 +317,7 @@ export const T: Record<string, Translations> = {
       ],
     },
     why:{
-      title:"Why choose us?", sub:"More satisfaction, less hassle",
+      title:"Why Eastern Townships businesses choose us", sub:"More satisfaction, less hassle",
       stats:[{n:"10+",l:"Years of Experience"},{n:"200+",l:"Happy Clients"},{n:"100%",l:"Satisfaction Guaranteed"},{n:"4AM",l:"We start at 4 AM"}],
       pts:["Professional and reliable team","Top-quality products","Flexible schedules to fit your needs","Free estimate with no commitment","Insured and certified","Serving Sherbrooke & Magog"],
     },
@@ -310,7 +338,7 @@ export const T: Record<string, Translations> = {
       hours:"Operating Hours", hoursV:"Mon–Fri: 4AM–8PM | Sat: 4AM–5PM",
       hoursN:"Overnight services available by arrangement",
     },
-    faqTitle: "Frequently Asked Questions",
+    faqTitle: "Your questions, answered.",
     faq: [
       { q: "Which areas do you serve exactly?", a: "Our mobile team serves Sherbrooke (Rock Forest, Fleurimont, Lennoxville), Magog, North Hatley, and Orford." },
       { q: "What are your certifications and insurance coverage?", a: "We carry $2M in general liability insurance, and all staff members undergo rigorous background checks for your peace of mind." },
@@ -321,14 +349,13 @@ export const T: Record<string, Translations> = {
       title: "Your Trusted Partner",
       items: ["Full Liability Insurance", "Trained & Verified Team", "Certified Products", "100% Satisfaction Guaranteed"]
     },
-    sectorsTitle: "Industries We Serve",
-    sectors: ["Offices & Corporate Spaces", "Restaurants, Bars & Cafes", "Daycares & Preschools", "Medical & Dental Clinics", "Educational Institutions", "Retail Stores & Shopping Malls", "Gyms & Fitness Centers", "Warehouses & Industrial Spaces"],
-    methodTitle: "Our Method of Excellence",
+    sectors: ["Offices & head offices", "Restaurants, bars & cafés", "Daycares", "Medical & dental clinics", "Schools & institutions", "Retail stores", "Gyms & sports centres", "Warehouses & industrial"],
+    methodTitle: "4 steps. Zero hassle.",
     methodSteps: [
-      { title: "1. Inspection", desc: "Customized analysis of your needs and the critical points of your facility." },
-      { title: "2. Planning", desc: "Establishing a tailored schedule to never disrupt your operations." },
-      { title: "3. Execution", desc: "Rigorous cleaning by our experts using top-quality products." },
-      { title: "4. Quality Control", desc: "Regular follow-ups to guarantee a spotless result at every visit." }
+      { title: "We assess your needs", desc: "We walk through your space, spot the critical areas and give you a free, no-commitment estimate." },
+      { title: "We set your schedule", desc: "Evenings, overnight or from 4 AM: a custom schedule that never gets in the way of your business." },
+      { title: "We deep clean", desc: "A trained, background-checked team, professional-grade products and a clear task list, every visit." },
+      { title: "We check everything", desc: "Regular quality checks and follow-ups with you to guarantee a spotless result, visit after visit." }
     ],
     footer:{ 
       tag:"Professional cleaning services at your service.", 
