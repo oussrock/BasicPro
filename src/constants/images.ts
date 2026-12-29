@@ -3,7 +3,8 @@ const unsplash = (id: string, w = 1400) => `https://images.unsplash.com/${id}?w=
 // Only photos that show cleaning or a freshly cleaned workplace.
 // Replace with photos of the Basic.Pro-Net team at work when available.
 export const IMG = {
-  hero: unsplash("photo-1581578731548-c64695cc6952", 1200),
+  // Pro in hi-vis running an industrial pressure surface cleaner: big, heavy-duty jobs
+  hero: unsplash("photo-1718152421680-d1580e843cc9", 1200),
 };
 
 // "Notre différence" panels, same order as t.night.cards
