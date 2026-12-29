@@ -8,8 +8,10 @@
     <link rel="canonical" href="https://basicpro.net/" />
     
     <!-- Resource Hints for Speed -->
-    <link rel="preconnect" href="https://images.unsplash.com" />
-    <link rel="dns-prefetch" href="https://images.unsplash.com" />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;700&display=swap" />
 
     <!-- Open Graph / Facebook (Social Traffic) -->
     <meta property="og:type" content="website" />
@@ -56,9 +58,15 @@
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
           "opens": "04:00",
           "closes": "20:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "04:00",
+          "closes": "17:00"
         }
       ],
       "areaServed": [
@@ -96,6 +104,7 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>Basic.Pro-Net — Entretien ménager à Sherbrooke et Magog. 819-580-0313 · oussrock@gmail.com</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
