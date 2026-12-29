@@ -110,7 +110,25 @@ export interface FAQItem {
   a: string;
 }
 
+export interface UiTranslations {
+  sectorsEy: string;
+  methodEy: string;
+  whyEy: string;
+  faqEy: string;
+  select: string;
+  scroll: string;
+  err: string;
+  heroCard: string;
+  heroCardSub: string;
+  marquee: string[];
+  seoTitle: string;
+  seo: string;
+  whatsapp: string;
+  menu: string;
+}
+
 export interface Translations {
+  ui: UiTranslations;
   nav: NavTranslations;
   hero: HeroTranslations;
   clientsTitle: string;
@@ -134,6 +152,16 @@ export interface Translations {
 
 export const T: Record<string, Translations> = {
   fr: {
+    ui: {
+      sectorsEy: "Expertise", methodEy: "Qualité", whyEy: "Notre force", faqEy: "Questions",
+      select: "— Sélectionner —", scroll: "Défiler",
+      err: "Erreur lors de l'envoi. Veuillez réessayer ou nous appeler au 819-580-0313.",
+      heroCard: "Dès 4h du matin", heroCardSub: "Tout brille avant votre arrivée",
+      marquee: ["Bureaux", "Restaurants", "Grand ménage", "Vitres", "Tapis", "Institutions", "Résidentiel"],
+      seoTitle: "Basic.Pro-Net : votre expert en entretien ménager en Estrie.",
+      seo: "Nous desservons fièrement Sherbrooke, Magog, Rock Forest, Bromptonville, Fleurimont, Lennoxville, Deauville, Ascot Corner, Orford, North Hatley, Coaticook, Richmond, Windsor, East Angus, Stanstead et Compton. Spécialistes du nettoyage commercial près de l'Université de Sherbrooke et du CHUS. Service de ménage industriel et institutionnel, tôt le matin, en soirée et la nuit sur entente.",
+      whatsapp: "Écrire sur WhatsApp", menu: "Menu",
+    },
     nav: { home:"Accueil", services:"Services", night:"On travaille la nuit", contact:"Contact", quote:"Soumission gratuite" },
     hero: {
       badge:"Nettoyage Sherbrooke & Magog", title:"Services de", hi:"nettoyage professionnel",
@@ -219,6 +247,16 @@ export const T: Record<string, Translations> = {
     },
   },
   en: {
+    ui: {
+      sectorsEy: "Expertise", methodEy: "Quality", whyEy: "Our strength", faqEy: "Questions",
+      select: "— Select —", scroll: "Scroll",
+      err: "Something went wrong sending your request. Please try again or call us at 819-580-0313.",
+      heroCard: "From 4 AM", heroCardSub: "Everything shines before you arrive",
+      marquee: ["Offices", "Restaurants", "Deep cleaning", "Windows", "Carpets", "Institutions", "Residential"],
+      seoTitle: "Basic.Pro-Net: your cleaning experts in the Eastern Townships.",
+      seo: "We proudly serve Sherbrooke, Magog, Rock Forest, Bromptonville, Fleurimont, Lennoxville, Deauville, Ascot Corner, Orford, North Hatley, Coaticook, Richmond, Windsor, East Angus, Stanstead and Compton. Commercial cleaning specialists near the Université de Sherbrooke and the CHUS. Industrial and institutional cleaning early mornings, evenings and overnight by arrangement.",
+      whatsapp: "Message us on WhatsApp", menu: "Menu",
+    },
     nav:{ home:"Home", services:"Services", night:"We Work Nights", contact:"Contact", quote:"Free Quote" },
     hero:{
       badge:"Sherbrooke & Magog", title:"The excellence of", hi:"professional cleaning",

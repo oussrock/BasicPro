@@ -1,29 +1,24 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 
-export function useSectionObserver(sectionIds: string[]) {
-  const [visibleSections, setVisibleSections] = useState<Record<string, boolean>>({});
+/** Which section is in view, for the nav. `version` re-observes after the page is rebuilt (language switch). */
+export function useSectionObserver(sectionIds: string[], version: string) {
   const [activeSection, setActiveSection] = useState<string>("home");
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setVisibleSections((prev) => ({ ...prev, [entry.target.id]: true }));
-            setActiveSection(entry.target.id);
-          }
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
         });
       },
-      { threshold: 0.07 }
+      { rootMargin: "-45% 0px -50% 0px" },
     );
-
     sectionIds.forEach((id) => {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
     });
-
     return () => observer.disconnect();
-  }, [sectionIds]);
+  }, [sectionIds, version]);
 
-  return { visibleSections, activeSection };
+  return { activeSection };
 }
