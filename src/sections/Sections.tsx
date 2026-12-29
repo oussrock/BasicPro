@@ -77,6 +77,7 @@ export function Clients({ t }: { t: Translations }) {
 }
 
 const SERVICE_ICONS = [Building, UtensilsCrossed, Sparkles, House, SprayCan, Leaf];
+const SECTOR_ICONS = [Building, UtensilsCrossed, Baby, Stethoscope, GraduationCap, ShoppingBag, Dumbbell, Warehouse];
 
 export function Services({ t, go }: Props) {
   return (
@@ -102,6 +103,23 @@ export function Services({ t, go }: Props) {
             );
           })}
         </div>
+
+        {/* Who we clean for: merged here from the old "Industries" section */}
+        <div className="sectors-strip" data-reveal>
+          <p className="sectors-strip__title">{t.ui.sectorsEy}</p>
+          <ul className="sectors-strip__list">
+            {t.sectors.map((s, i) => {
+              const Icon = icon(SECTOR_ICONS, i);
+              return (
+                <li key={s}>
+                  <Icon size={16} aria-hidden="true" />
+                  {s}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
         <div className="section__cta" data-reveal>
           <button className="btn btn--primary" onClick={() => go("quote")}>
             {t.hero.cta} <ArrowRight size={18} aria-hidden="true" />
@@ -181,7 +199,6 @@ export function Method({ t }: { t: Translations }) {
   );
 }
 
-const SECTOR_ICONS = [Building, UtensilsCrossed, Baby, Stethoscope, GraduationCap, ShoppingBag, Dumbbell, Warehouse];
 
 export function Why({ t }: { t: Translations }) {
   return (
@@ -211,26 +228,6 @@ export function Why({ t }: { t: Translations }) {
   );
 }
 
-export function Sectors({ t }: { t: Translations }) {
-  return (
-    <section id="sectors" className="section">
-      <div className="container">
-        <Head ey={t.ui.sectorsEy} title={t.sectorsTitle} center />
-        <ul className="sectors">
-          {t.sectors.map((s, i) => {
-            const Icon = icon(SECTOR_ICONS, i);
-            return (
-              <li key={s} data-reveal>
-                <Icon size={20} aria-hidden="true" />
-                {s}
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </section>
-  );
-}
 
 export function Faq({ t }: { t: Translations }) {
   return (

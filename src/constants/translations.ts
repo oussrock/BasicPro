@@ -157,7 +157,6 @@ export interface Translations {
     title: string;
     items: string[];
   };
-  sectorsTitle: string;
   sectors: string[];
   methodTitle: string;
   methodSteps: ProcessStep[];
@@ -247,8 +246,7 @@ export const T: Record<string, Translations> = {
       title: "Votre Partenaire de Confiance",
       items: ["Assurance Responsabilité Complète", "Équipe Formée & Vérifiée", "Produits Certifiés", "Satisfaction 100% Garantie"]
     },
-    sectorsTitle: "Secteurs d'activité",
-    sectors: ["Bureaux & Espaces corporatifs", "Restaurants, Bars & Cafés", "Garderies & Centres de la petite enfance", "Cliniques Médicales & Dentaires", "Établissements d'enseignement", "Magasins & Centres commerciaux", "Salles de sport & Gyms", "Entrepôts & Espaces industriels"],
+    sectors: ["Bureaux & sièges sociaux", "Restaurants, bars & cafés", "Garderies & CPE", "Cliniques médicales & dentaires", "Écoles & institutions", "Commerces de détail", "Gyms & centres sportifs", "Entrepôts & industriel"],
     methodTitle: "4 étapes. Zéro souci.",
     methodSteps: [
       { title: "On évalue vos besoins", desc: "On visite vos locaux, on repère les zones critiques et on vous remet une estimation gratuite, sans engagement." },
@@ -350,8 +348,7 @@ export const T: Record<string, Translations> = {
       title: "Your Trusted Partner",
       items: ["Full Liability Insurance", "Trained & Verified Team", "Certified Products", "100% Satisfaction Guaranteed"]
     },
-    sectorsTitle: "Industries We Serve",
-    sectors: ["Offices & Corporate Spaces", "Restaurants, Bars & Cafes", "Daycares & Preschools", "Medical & Dental Clinics", "Educational Institutions", "Retail Stores & Shopping Malls", "Gyms & Fitness Centers", "Warehouses & Industrial Spaces"],
+    sectors: ["Offices & head offices", "Restaurants, bars & cafés", "Daycares", "Medical & dental clinics", "Schools & institutions", "Retail stores", "Gyms & sports centres", "Warehouses & industrial"],
     methodTitle: "4 steps. Zero hassle.",
     methodSteps: [
       { title: "We assess your needs", desc: "We walk through your space, spot the critical areas and give you a free, no-commitment estimate." },

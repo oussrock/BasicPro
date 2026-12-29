@@ -6,7 +6,7 @@ import { useSectionObserver } from "./hooks/useSectionObserver";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 import { Hero } from "./sections/Hero";
-import { Clients, Sectors, Method, Night, Services, Faq, Why } from "./sections/Sections";
+import { Clients, Method, Night, Services, Faq, Why } from "./sections/Sections";
 import { Quote, useQuoteForm } from "./sections/Quote";
 import type { QuoteForm } from "./sections/Quote";
 import { initSmoothScroll, rememberAnchor, restoreAnchor, scrollToId } from "./lib/scroll";
@@ -14,7 +14,7 @@ import { setupAnimations } from "./lib/animations";
 import { prefersReducedMotion, ScrollTrigger, useGSAP } from "./lib/motion";
 import { getScene } from "./webgl/GLScene";
 
-const SECTION_IDS = ["home", "services", "night", "sectors", "faq", "quote"];
+const SECTION_IDS = ["home", "services", "night", "method", "faq", "quote"];
 
 /** The page itself; keyed by language so a switch rebuilds text and animations cleanly. */
 function Content({ t, go, form }: { t: Translations; go: (id: string) => void; form: QuoteForm }) {
@@ -43,7 +43,6 @@ function Content({ t, go, form }: { t: Translations; go: (id: string) => void; f
         <Night t={t} />
         <Method t={t} />
         <Why t={t} />
-        <Sectors t={t} />
         <Faq t={t} />
         <Quote t={t} form={form} />
       </main>
@@ -89,8 +88,8 @@ export default function App() {
 
   const navLinks = [
     { id: "services", l: t.nav.services },
-    { id: "night", l: t.nav.night },
-    { id: "sectors", l: lang === "fr" ? "Secteurs" : "Industries" },
+    { id: "night", l: lang === "fr" ? "Notre différence" : "Why us" },
+    { id: "method", l: lang === "fr" ? "Méthode" : "How it works" },
     { id: "faq", l: "FAQ" },
     { id: "quote", l: t.nav.contact },
   ];

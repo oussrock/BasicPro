@@ -319,6 +319,7 @@ html.webgl .gl-img.gl-ready img {
 }
 
 .nav__link {
+  white-space: nowrap;
   padding: 8px 12px;
   border-radius: 10px;
   font-size: 15px;
@@ -1013,32 +1014,66 @@ html.webgl .gl-img.gl-ready img {
   color: var(--gold);
 }
 
-/* ============================================================== sectors */
-.sectors {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+/* ============================================================== sectors strip (inside Services)
+ * Who we clean for, as a compact row of chips under the service cards. */
+.sectors-strip {
+  display: flex;
+  align-items: center;
+  gap: 20px 28px;
+  margin-top: 28px;
+  padding: 22px 26px;
+  border-radius: var(--radius);
+  background: white;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.sectors-strip__title {
+  flex-shrink: 0;
+  max-width: 150px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7a5f14;
+}
+
+.sectors-strip__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   list-style: none;
 }
 
-.sectors li {
-  display: flex;
+.sectors-strip__list li {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 18px 18px;
-  border-radius: 14px;
-  background: white;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--tint);
   border: 1px solid var(--line);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--ink);
 }
 
-.sectors svg {
+.sectors-strip__list svg {
   flex-shrink: 0;
   color: var(--navy);
 }
 
+@media (max-width: 860px) {
+  .sectors-strip {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sectors-strip__title {
+    max-width: none;
+  }
+}
 /* ============================================================== faq */
 .faq {
   display: grid;
@@ -1365,9 +1400,6 @@ html.webgl .gl-img.gl-ready img {
   }
   .step-cards,
   .stats,
-  .sectors {
-    grid-template-columns: repeat(2, 1fr);
-  }
   .footer__top {
     grid-template-columns: 1fr 1fr;
   }
@@ -1431,7 +1463,6 @@ html.webgl .gl-img.gl-ready img {
   .step-cards,
   .panels,
   .checks,
-  .sectors,
   .form-row {
     grid-template-columns: 1fr;
   }
