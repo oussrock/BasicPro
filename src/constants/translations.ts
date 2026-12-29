@@ -175,7 +175,7 @@ export const T: Record<string, Translations> = {
       facts: ["Assurance responsabilité 2 M$", "Employés vérifiés", "Service dès 4 h du matin", "Soumission gratuite en 24 h"],
       call: "Appeler",
       servicesEy: "Ce que nous faisons", nightEy: "Notre différence", sectorsEy: "Secteurs desservis",
-      methodEy: "Comment ça fonctionne", whyEy: "En chiffres", faqEy: "Questions fréquentes", quoteEy: "Soumission gratuite",
+      methodEy: "Comment ça marche", whyEy: "En chiffres", faqEy: "Questions fréquentes", quoteEy: "Soumission gratuite",
       select: "— Sélectionner —",
       err: "Erreur lors de l'envoi. Veuillez réessayer ou nous appeler au 819-580-0313.",
       heroCard: "Dès 4 h du matin", heroCardSub: "Tout est propre avant votre arrivée",
@@ -249,12 +249,12 @@ export const T: Record<string, Translations> = {
     },
     sectorsTitle: "Secteurs d'activité",
     sectors: ["Bureaux & Espaces corporatifs", "Restaurants, Bars & Cafés", "Garderies & Centres de la petite enfance", "Cliniques Médicales & Dentaires", "Établissements d'enseignement", "Magasins & Centres commerciaux", "Salles de sport & Gyms", "Entrepôts & Espaces industriels"],
-    methodTitle: "Un service simple, du premier appel au contrôle qualité",
+    methodTitle: "4 étapes. Zéro souci.",
     methodSteps: [
-      { title: "1. Inspection", desc: "Analyse personnalisée de vos besoins et des points critiques de votre établissement." },
-      { title: "2. Planification", desc: "Établissement d'un horaire sur mesure pour ne jamais déranger vos opérations." },
-      { title: "3. Exécution", desc: "Nettoyage rigoureux par nos experts utilisant des produits de qualité supérieure." },
-      { title: "4. Contrôle Qualité", desc: "Suivi rigoureux pour garantir un résultat impeccable à chaque visite." }
+      { title: "On évalue vos besoins", desc: "On visite vos locaux, on repère les zones critiques et on vous remet une estimation gratuite, sans engagement." },
+      { title: "On fixe votre horaire", desc: "Le soir, la nuit ou dès 4 h du matin : un horaire sur mesure qui ne dérange jamais vos opérations." },
+      { title: "On nettoie à fond", desc: "Une équipe formée et vérifiée, des produits de qualité professionnelle et une liste de tâches claire, à chaque visite." },
+      { title: "On vérifie tout", desc: "Un contrôle qualité régulier et un suivi avec vous pour garantir un résultat impeccable, visite après visite." }
     ],
     footer:{ 
       tag:"L'entretien ménager professionnel à votre service.", 
@@ -352,12 +352,12 @@ export const T: Record<string, Translations> = {
     },
     sectorsTitle: "Industries We Serve",
     sectors: ["Offices & Corporate Spaces", "Restaurants, Bars & Cafes", "Daycares & Preschools", "Medical & Dental Clinics", "Educational Institutions", "Retail Stores & Shopping Malls", "Gyms & Fitness Centers", "Warehouses & Industrial Spaces"],
-    methodTitle: "A simple process, from first call to quality check",
+    methodTitle: "4 steps. Zero hassle.",
     methodSteps: [
-      { title: "1. Inspection", desc: "Customized analysis of your needs and the critical points of your facility." },
-      { title: "2. Planning", desc: "Establishing a tailored schedule to never disrupt your operations." },
-      { title: "3. Execution", desc: "Rigorous cleaning by our experts using top-quality products." },
-      { title: "4. Quality Control", desc: "Regular follow-ups to guarantee a spotless result at every visit." }
+      { title: "We assess your needs", desc: "We walk through your space, spot the critical areas and give you a free, no-commitment estimate." },
+      { title: "We set your schedule", desc: "Evenings, overnight or from 4 AM: a custom schedule that never gets in the way of your business." },
+      { title: "We deep clean", desc: "A trained, background-checked team, professional-grade products and a clear task list, every visit." },
+      { title: "We check everything", desc: "Regular quality checks and follow-ups with you to guarantee a spotless result, visit after visit." }
     ],
     footer:{ 
       tag:"Professional cleaning services at your service.", 

@@ -22,8 +22,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { Translations } from "../constants/translations";
-import { IMG, SERVICE_IMG } from "../constants/images";
-import { GLImage } from "../components/GLImage";
+import { NIGHT_IMG, SERVICE_IMG, STEP_IMG } from "../constants/images";
 
 interface Props {
   t: Translations;
@@ -113,32 +112,31 @@ const NIGHT_ICONS = [Moon, UtensilsCrossed, Building, KeyRound];
 export function Night({ t }: { t: Translations }) {
   return (
     <section id="night" className="section">
-      <div className="container night">
-        <div className="night__media" data-speed="0.05">
-          <GLImage src={IMG.office} alt={t.night.hi} className="night__img" radius={24} />
-        </div>
-        <div className="night__copy">
-          <Head ey={t.ui.nightEy} title={t.night.title} sub={t.night.desc} />
-          <ul className="night__list">
-            {t.night.cards.map((c, i) => {
-              const Icon = icon(NIGHT_ICONS, i);
-              return (
-                <li key={c.title} data-reveal>
-                  <span className="night__icon" aria-hidden="true">
+      <div className="container">
+        <Head ey={t.ui.nightEy} title={t.night.title} sub={t.night.desc} center />
+        {/* Photo panels: the hovered one widens and shows its details */}
+        <ul className="panels">
+          {t.night.cards.map((c, i) => {
+            const Icon = icon(NIGHT_ICONS, i);
+            return (
+              <li key={c.title} className="svc-card panel" tabIndex={0} data-reveal>
+                <img className="svc-card__img" src={NIGHT_IMG[i]} alt="" loading="lazy" decoding="async" />
+                <div className="svc-card__body">
+                  <span className="svc-card__icon" aria-hidden="true">
                     <Icon size={20} />
                   </span>
-                  <span>
-                    <strong>{c.title}</strong>
-                    <span>{c.desc}</span>
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-          <blockquote className="promise" data-reveal>
-            {t.night.quote}
-          </blockquote>
-        </div>
+                  <h3>{c.title}</h3>
+                  <div className="svc-card__more">
+                    <p>{c.desc}</p>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <blockquote className="promise promise--center" data-reveal>
+          {t.night.quote}
+        </blockquote>
       </div>
     </section>
   );
@@ -151,19 +149,24 @@ export function Method({ t }: { t: Translations }) {
     <section id="method" className="section">
       <div className="container">
         <Head ey={t.ui.methodEy} title={t.methodTitle} center />
-        <ol className="steps">
+        <ol className="step-cards">
           {t.methodSteps.map((s, i) => {
             const Icon = icon(STEP_ICONS, i);
             return (
-              <li key={s.title} className="step" data-reveal>
-                <span className="step__top">
-                  <span className="step__icon" aria-hidden="true">
-                    <Icon size={22} />
-                  </span>
-                  <span className="step__num">{String(i + 1).padStart(2, "0")}</span>
+              <li key={s.title} className="svc-card step-card" tabIndex={0} data-reveal>
+                <img className="svc-card__img" src={STEP_IMG[i]} alt="" loading="lazy" decoding="async" />
+                <span className="step-card__num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3>{s.title.replace(/^\d+\.\s*/, "")}</h3>
-                <p>{s.desc}</p>
+                <div className="svc-card__body">
+                  <span className="svc-card__icon" aria-hidden="true">
+                    <Icon size={20} />
+                  </span>
+                  <h3>{s.title.replace(/^\d+\.\s*/, "")}</h3>
+                  <div className="svc-card__more">
+                    <p>{s.desc}</p>
+                  </div>
+                </div>
               </li>
             );
           })}
