@@ -1075,6 +1075,15 @@ html.webgl .gl-img.gl-ready img {
   }
 }
 /* ============================================================== faq */
+.faq__phone {
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: underline;
+  text-decoration-color: rgba(201, 168, 76, 0.7);
+  text-underline-offset: 3px;
+}
+
 .faq {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;

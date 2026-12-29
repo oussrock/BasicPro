@@ -31,7 +31,7 @@ interface Props {
 
 const icon = (list: LucideIcon[], i: number): LucideIcon => list[i] ?? Sparkles;
 
-function Head({ ey, title, sub, center = false }: { ey: string; title: string; sub?: string; center?: boolean }) {
+function Head({ ey, title, sub, center = false }: { ey: string; title: string; sub?: React.ReactNode; center?: boolean }) {
   return (
     <header className={`head ${center ? "head--center" : ""}`}>
       <p className="eyebrow" data-reveal>
@@ -233,7 +233,23 @@ export function Faq({ t }: { t: Translations }) {
   return (
     <section id="faq" className="section section--tint">
       <div className="container faq">
-        <Head ey={t.ui.faqEy} title={t.faqTitle} />
+        <Head
+          ey={t.ui.faqEy}
+          title={t.faqTitle}
+          sub={(() => {
+            // Turn the phone number in the sentence into a tap-to-call link that never wraps
+            const [before, after] = t.ui.faqSub.split("819-580-0313");
+            return (
+              <>
+                {before}
+                <a className="faq__phone" href="tel:+18195800313">
+                  819-580-0313
+                </a>
+                {after}
+              </>
+            );
+          })()}
+        />
         <div className="faq__list">
           {t.faq.map((f) => (
             <details key={f.q} className="faq__item" data-reveal>

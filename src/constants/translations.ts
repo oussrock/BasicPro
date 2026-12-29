@@ -129,6 +129,7 @@ export interface UiTranslations {
   methodEy: string;
   whyEy: string;
   faqEy: string;
+  faqSub: string;
   quoteEy: string;
   select: string;
   err: string;
@@ -174,7 +175,7 @@ export const T: Record<string, Translations> = {
       facts: ["Assurance responsabilité 2 M$", "Employés vérifiés", "Service dès 4 h du matin", "Soumission gratuite en 24 h"],
       call: "Appeler",
       servicesEy: "Ce que nous faisons", nightEy: "Notre différence", sectorsEy: "Secteurs desservis",
-      methodEy: "Comment ça marche", whyEy: "En chiffres", faqEy: "Questions fréquentes", quoteEy: "Soumission gratuite",
+      methodEy: "Comment ça marche", whyEy: "En chiffres", faqEy: "FAQ", faqSub: "Une autre question? Appelez-nous au 819-580-0313, on répond rapidement.", quoteEy: "Soumission gratuite",
       select: "— Sélectionner —",
       err: "Erreur lors de l'envoi. Veuillez réessayer ou nous appeler au 819-580-0313.",
       heroCard: "Dès 4 h du matin", heroCardSub: "Tout est propre avant votre arrivée",
@@ -235,7 +236,7 @@ export const T: Record<string, Translations> = {
       hours:"Heures d'opération", hoursV:"Lun–Ven: 4h–20h | Sam: 4h–17h",
       hoursN:"Interventions nocturnes disponibles sur entente",
     },
-    faqTitle: "Questions Fréquentes",
+    faqTitle: "Vos questions, nos réponses.",
     faq: [
       { q: "Quelles zones desservez-vous exactement?", a: "Notre équipe mobile dessert Sherbrooke (Rock Forest, Fleurimont, Lennoxville), Magog, North Hatley et Orford." },
       { q: "Quelles sont vos certifications et assurances?", a: "Nous possédons une assurance responsabilité civile de 2M$ et tous nos employés subissent une vérification d'antécédents rigoureuse." },
@@ -276,7 +277,7 @@ export const T: Record<string, Translations> = {
       facts: ["$2M liability insurance", "Background-checked staff", "Service from 4 AM", "Free quote within 24 h"],
       call: "Call",
       servicesEy: "What we do", nightEy: "What makes us different", sectorsEy: "Industries we serve",
-      methodEy: "How it works", whyEy: "By the numbers", faqEy: "Frequently asked questions", quoteEy: "Free quote",
+      methodEy: "How it works", whyEy: "By the numbers", faqEy: "FAQ", faqSub: "Another question? Call us at 819-580-0313, we answer quickly.", quoteEy: "Free quote",
       select: "— Select —",
       err: "Something went wrong sending your request. Please try again or call us at 819-580-0313.",
       heroCard: "From 4 AM", heroCardSub: "Everything is clean before you arrive",
@@ -337,7 +338,7 @@ export const T: Record<string, Translations> = {
       hours:"Operating Hours", hoursV:"Mon–Fri: 4AM–8PM | Sat: 4AM–5PM",
       hoursN:"Overnight services available by arrangement",
     },
-    faqTitle: "Frequently Asked Questions",
+    faqTitle: "Your questions, answered.",
     faq: [
       { q: "Which areas do you serve exactly?", a: "Our mobile team serves Sherbrooke (Rock Forest, Fleurimont, Lennoxville), Magog, North Hatley, and Orford." },
       { q: "What are your certifications and insurance coverage?", a: "We carry $2M in general liability insurance, and all staff members undergo rigorous background checks for your peace of mind." },
