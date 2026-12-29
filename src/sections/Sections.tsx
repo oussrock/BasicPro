@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { Translations } from "../constants/translations";
-import { IMG } from "../constants/images";
+import { IMG, SERVICE_IMG } from "../constants/images";
 import { GLImage } from "../components/GLImage";
 
 interface Props {
@@ -83,12 +83,17 @@ export function Services({ t, go }: Props) {
           {t.svc.items.map((s, i) => {
             const Icon = icon(SERVICE_ICONS, i);
             return (
-              <article key={s.title} className="card" data-reveal>
-                <span className="card__icon" aria-hidden="true">
-                  <Icon size={24} />
-                </span>
-                <h3>{s.title}</h3>
-                <p>{s.desc}</p>
+              <article key={s.title} className="svc-card" tabIndex={0} data-reveal>
+                <img className="svc-card__img" src={SERVICE_IMG[i]} alt="" loading="lazy" decoding="async" />
+                <div className="svc-card__body">
+                  <span className="svc-card__icon" aria-hidden="true">
+                    <Icon size={20} />
+                  </span>
+                  <h3>{s.title}</h3>
+                  <div className="svc-card__more">
+                    <p>{s.desc}</p>
+                  </div>
+                </div>
               </article>
             );
           })}

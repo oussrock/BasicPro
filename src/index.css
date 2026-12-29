@@ -584,33 +584,6 @@ html.webgl .gl-img.gl-ready img {
   gap: 18px;
 }
 
-.card {
-  padding: 28px 26px;
-  border-radius: var(--radius);
-  background: white;
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow);
-  transition: border-color 0.3s, box-shadow 0.3s, transform 0.4s var(--ease);
-}
-
-.card:hover {
-  border-color: #cfd8ea;
-  box-shadow: 0 1px 2px rgba(13, 27, 75, 0.05), 0 18px 36px -18px rgba(13, 27, 75, 0.25);
-  transform: translateY(-3px);
-}
-
-.card__icon {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 18px;
-  border-radius: 12px;
-  background: var(--tint);
-  color: var(--navy);
-}
-
-.card h3,
 .step h3 {
   margin-bottom: 8px;
   font-size: 19px;
@@ -619,10 +592,129 @@ html.webgl .gl-img.gl-ready img {
   color: var(--ink);
 }
 
-.card p,
 .step p {
   font-size: 15px;
   color: var(--muted);
+}
+
+/* Service photo cards: title on the photo, details slide up on hover/focus */
+.svc-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: 420px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--navy);
+  box-shadow: var(--shadow);
+  cursor: default;
+  outline: none;
+}
+
+.svc-card:focus-visible {
+  box-shadow: 0 0 0 3px white, 0 0 0 6px var(--navy);
+}
+
+.svc-card__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
+}
+
+.svc-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(13, 27, 75, 0) 30%, rgba(13, 27, 75, 0.55) 60%, rgba(13, 27, 75, 0.92) 100%);
+  transition: background-color 0.5s var(--ease);
+}
+
+.svc-card__body {
+  width: 100%;
+  padding: 24px;
+  color: white;
+}
+
+.svc-card__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+  color: var(--gold);
+}
+
+.svc-card h3 {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: white;
+}
+
+.svc-card__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.5s var(--ease), opacity 0.4s var(--ease);
+}
+
+.svc-card__more > p {
+  overflow: hidden;
+  padding-top: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.92);
+  transition: padding-top 0.5s var(--ease);
+}
+
+.svc-card:hover .svc-card__img,
+.svc-card:focus-within .svc-card__img {
+  transform: scale(1.06);
+}
+
+.svc-card:hover::before,
+.svc-card:focus-within::before {
+  background-color: rgba(13, 27, 75, 0.55);
+}
+
+.svc-card:hover .svc-card__more,
+.svc-card:focus-within .svc-card__more {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.svc-card:hover .svc-card__more > p,
+.svc-card:focus-within .svc-card__more > p {
+  padding-top: 10px;
+}
+
+/* Touch screens have no hover: always show the details */
+@media (hover: none) {
+  .svc-card {
+    min-height: 380px;
+  }
+
+  .svc-card::before {
+    background-color: rgba(13, 27, 75, 0.35);
+  }
+
+  .svc-card__more {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .svc-card__more > p {
+    padding-top: 10px;
+  }
 }
 
 /* ============================================================== night */
